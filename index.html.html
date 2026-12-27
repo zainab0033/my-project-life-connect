@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Connect | Local Services Marketplace</title>
+
+<style>
+:root{
+ --navy:#172554;
+ --purple:#7254d8;
+ --orange:#ff9b45;
+ --cream:#fffaf3;
+ --light:#f5f4fb;
+ --text:#25243a;
+ --muted:#77758a;
+ --white:#fff;
+ --border:#e9e6f1;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--cream);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+header{
+ background:var(--navy);color:white;padding:17px 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:18px;flex-wrap:wrap
+}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.tagline{font-size:11px;color:#d5d8ec;margin-top:4px}
+.header-right{display:flex;gap:16px;align-items:center;font-size:13px}
+.location{color:#fff0d9}
+.hero{
+ padding:48px 6% 42px;
+ background:linear-gradient(115deg,#27245f,#7254d8 65%,#a17ce8);
+ color:white
+}
+.hero-inner{max-width:1200px;margin:auto}
+.hero h1{font-size:clamp(28px,4vw,43px);max-width:700px;line-height:1.15}
+.hero p{margin:12px 0 24px;color:#eee9ff}
+.search{
+ display:flex;gap:10px;background:white;padding:8px;
+ border-radius:13px;max-width:850px;box-shadow:0 12px 35px #17113b30
+}
+.search input,.search select{
+ border:0;outline:0;padding:13px;background:white;min-width:0
+}
+.search input{flex:1}
+.search select{width:190px;border-left:1px solid var(--border)}
+.search button{background:var(--orange);color:#302044;padding:0 24px;border-radius:8px;font-weight:bold}
+.container{max-width:1250px;margin:30px auto;padding:0 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+.section-head h2{font-size:22px;color:var(--navy)}
+.section-head p{font-size:13px;color:var(--muted);margin-top:5px}
+.text-link{background:none;color:var(--purple);font-weight:bold}
+.category-grid{
+ display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px
+}
+.category{
+ background:white;border:1px solid var(--border);border-radius:14px;
+ padding:17px 8px;text-align:center;transition:.2s;min-width:0
+}
+.category:hover,.category.active{
+ border-color:var(--purple);box-shadow:0 6px 20px #7254d81c;
+ transform:translateY(-3px)
+}
+.category.active{background:#f1edff}
+.cat-icon{font-size:27px;margin-bottom:9px}
+.category strong{display:block;font-size:12px;color:var(--navy)}
+.category small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.quick-services{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.quick-services button{
+ padding:9px 14px;border-radius:30px;background:#fff;
+ border:1px solid var(--border);color:#514b68;font-size:12px
+}
+.quick-services button.active,.quick-services button:hover{
+ background:var(--navy);color:white;border-color:var(--navy)
+}
+.toolbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin:30px 0 17px
+}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters select{
+ background:white;border:1px solid var(--border);
+ border-radius:8px;padding:10px;color:var(--text)
+}
+.count{font-size:13px;color:var(--muted)}
+.provider-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px
+}
+.provider{
+ background:white;border:1px solid var(--border);border-radius:15px;
+ padding:17px;transition:.2s;position:relative;min-width:0
+}
+.provider:hover{transform:translateY(-3px);box-shadow:0 9px 25px #26204412}
+.provider-top{display:flex;gap:11px;align-items:center;margin-bottom:13px}
+.avatar{
+ width:53px;height:53px;border-radius:15px;flex-shrink:0;
+ display:grid;place-items:center;background:#eee9ff;color:var(--purple);
+ font-size:19px;font-weight:bold
+}
+.provider h3{font-size:15px;color:var(--navy);margin-bottom:4px}
+.provider-id{font-size:10px;color:#9692a6}
+.verified{font-size:10px;color:#a66a19;margin-top:4px}
+.service-label{
+ display:inline-block;background:#fff0df;color:#98551b;
+ border-radius:20px;padding:6px 9px;font-size:11px;margin-bottom:10px
+}
+.provider-info{font-size:12px;color:#686579;line-height:1.9;overflow-wrap:anywhere}
+.provider-info b{color:#39364c}
+.card-actions{display:flex;gap:7px;margin-top:14px}
+.card-actions button{
+ flex:1;padding:10px 5px;border-radius:7px;font-size:11px;font-weight:bold
+}
+.view-btn{background:var(--navy);color:white}
+.contact-btn{background:#eee9ff;color:#5940ba}
+.empty{
+ background:white;border:1px solid var(--border);border-radius:13px;
+ padding:35px;text-align:center;color:var(--muted);grid-column:1/-1
+}
+.empty h3{color:var(--navy);margin-bottom:8px}
+footer{background:var(--navy);color:white;padding:30px 6%;margin-top:50px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:12px;color:#d3d5e7;margin-top:8px}
+.modal{
+ display:none;position:fixed;inset:0;background:#101027a8;
+ z-index:20;align-items:center;justify-content:center;padding:16px
+}
+.modal-box{
+ background:white;width:100%;max-width:450px;border-radius:17px;
+ padding:25px;position:relative;max-height:90vh;overflow:auto
+}
+.modal-close{position:absolute;right:17px;top:13px;background:none;font-size:25px;color:#777}
+.modal-box h2{color:var(--navy);margin:10px 0}
+.modal-box p{font-size:13px;color:#666;line-height:2;overflow-wrap:anywhere}
+.modal-avatar{
+ width:75px;height:75px;border-radius:20px;background:#eee9ff;
+ color:var(--purple);display:grid;place-items:center;font-size:27px;font-weight:bold
+}
+.modal-contact{display:flex;gap:9px;margin-top:17px}
+.modal-contact a{flex:1;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold}
+.email-link{background:#eee9ff;color:#5940ba}
+.whatsapp-link{background:#e3f7e9;color:#167d3d}
+@media(max-width:950px){
+ .category-grid{grid-template-columns:repeat(4,1fr)}
+ .provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ header{padding:16px 5%}
+ .hero{padding:35px 5%}
+ .search{flex-direction:column}
+ .search select{width:100%;border:0;border-top:1px solid var(--border)}
+ .search button{padding:14px}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .provider-grid{grid-template-columns:1fr}
+ .container{padding:0 15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">Life <span>Connect</span></div>
+  <div class="tagline">Connecting People. Solving Everyday Problems.</div>
+ </div>
+ <div class="header-right">
+  <span class="location">📍 Karachi, Pakistan</span>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <h1>Everything You Need,<br>Just Around the Corner.</h1>
+  <p>Discover local professionals and everyday services in your area.</p>
+
+  <div class="search">
+   <input id="searchInput" placeholder="Search electrician, beautician, tutor...">
+   <select id="areaSelect">
+    <option value="">All Karachi Areas</option>
+   </select>
+   <button onclick="applyFilters()">Search</button>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+
+ <section>
+  <div class="section-head">
+   <div>
+    <h2>Explore All Services</h2>
+    <p>Choose any service category to explore professionals.</p>
+   </div>
+   <button class="text-link" onclick="resetFilters()">View All</button>
+  </div>
+  <div class="category-grid" id="categoryGrid"></div>
+  <div class="quick-services" id="quickServices"></div>
+ </section>
+
+ <section>
+  <div class="toolbar">
+   <div>
+    <div class="section-head" style="margin:0">
+     <div>
+      <h2>Local Service Providers</h2>
+      <p>Explore available professionals and their profiles.</p>
+     </div>
+    </div>
+   </div>
+   <div class="filters">
+    <select id="categoryFilter" onchange="applyFilters()">
+     <option value="">All Categories</option>
+    </select>
+    <select id="sortFilter" onchange="applyFilters()">
+     <option value="default">Default Order</option>
+     <option value="name">Name A–Z</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="count" id="resultCount"></div>
+  <div class="provider-grid" id="providerGrid" style="margin-top:13px"></div>
+ </section>
+
+</main>
+
+<div class="modal" id="profileModal" onclick="closeOutside(event)">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeProfile()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<footer>
+ <div class="footer-inner">
+  <div>
+   <div class="logo">Life <span>Connect</span></div>
+   <p>Connecting People. Solving Everyday Problems.</p>
+  </div>
+  <div>
+   <p>Local Services Marketplace</p>
+   <p>Karachi, Pakistan · Demo Version</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+
+// All service categories
+const categories = [
+ {name:"Home Services",icon:"🏠",services:["Electrician","Plumber","Carpenter","Painter","AC Technician","Home Cleaning","Pest Control","Appliance Repair"]},
+ {name:"Beauty & Personal",icon:"💇",services:["Beautician","Makeup Artist","Hair Stylist","Barber","Mehndi Artist","Tailor"]},
+ {name:"Education",icon:"📚",services:["Tutor","Computer Teacher","Language Teacher","Online Tutor","Music Teacher"]},
+ {name:"Automobile",icon:"🚗",services:["Car Mechanic","Bike Mechanic","Car Wash","Auto Electrician","Tyre Service"]},
+ {name:"Technology",icon:"💻",services:["Computer Repair","Mobile Repair","Graphic Designer","Web Developer","IT Support"]},
+ {name:"Events & Media",icon:"📸",services:["Photographer","Videographer","Event Planner","DJ Service","Catering"]},
+ {name:"Food & Household",icon:"🍽️",services:["Home Cook","Chef","Baker","Laundry Service","Grocery Delivery"]},
+ {name:"Professional",icon:"🧑‍💼",services:["Accountant","Legal Consultant","Real Estate Agent","Marketing Consultant","Freelancer"]}
+];
+
+const areas = [
+ "Gulshan-e-Iqbal","Gulistan-e-Johar","North Nazimabad",
+ "Federal B Area","Saddar","DHA","Korangi","Malir",
+ "Clifton","Nazimabad"
+];
+
+const names = [
+ "Ahmed Khan","Ayesha Ali","Usman Ahmed","Fatima Noor",
+ "Bilal Hussain","Hira Malik","Hamza Tariq","Sana Iqbal",
+ "Ali Raza","Maryam Aslam","Saad Ahmed","Zoya Khan",
+ "Danish Malik","Iqra Shah","Farhan Ali"
+];
+
+const descriptions = {
+ "Electrician":"Electrical installation and repair services.",
+ "Beautician":"Professional beauty and personal care services.",
+ "Plumber":"Water, pipe and plumbing maintenance services.",
+ "Tutor":"Academic teaching and home tuition services."
+};
+
+// Generate fictional demo profiles
+const providers = [];
+let serial = 1001;
+
+categories.forEach((category,catIndex)=>{
+ category.services.forEach((service,serviceIndex)=>{
+  areas.forEach((area,areaIndex)=>{
+   const nameIndex=(catIndex*3+serviceIndex+areaIndex)%names.length;
+   const name=names[nameIndex];
+
+   providers.push({
+    id:"LC-"+serial,
+    name:name,
+    email:"provider"+serial+"@example.com",
+    phone:"0300000"+String(serial).slice(-4),
+    category:category.name,
+    service:service,
+    area:area,
+    experience:(2+(serial%9))+" Years",
+    description:descriptions[service] || service+" professional services.",
+    initials:name.split(" ").map(x=>x[0]).join("")
+   });
+   serial++;
+  });
+ });
+});
+
+// Populate dropdowns
+const areaSelect=document.getElementById("areaSelect");
+areas.forEach(area=>{
+ const option=document.createElement("option");
+ option.value=area;
+ option.textContent=area;
+ areaSelect.appendChild(option);
+});
+
+const categoryFilter=document.getElementById("categoryFilter");
+categories.forEach(cat=>{
+ const option=document.createElement("option");
+ option.value=cat.name;
+ option.textContent=cat.name;
+ categoryFilter.appendChild(option);
+});
+
+// Render category cards
+function renderCategories(){
+ const grid=document.getElementById("categoryGrid");
+
+ grid.innerHTML=categories.map((cat,index)=>`
+  <button class="category" data-index="${index}" onclick="selectCategory('${cat.name}')">
+   <div class="cat-icon">${cat.icon}</div>
+   <strong>${cat.name}</strong>
+   <small>${cat.services.length} Services</small>
+  </button>
+ `).join("");
+}
+
+// Render popular services
+function renderQuickServices(){
+ const allServices=categories.flatMap(cat=>cat.services);
+ const quick=allServices.slice(0,12);
+
+ document.getElementById("quickServices").innerHTML=
+ quick.map(service=>`
+  <button onclick="selectService('${service}')">${service}</button>
+ `).join("");
+}
+
+// Select category
+function selectCategory(name){
+ categoryFilter.value=name;
+ document.getElementById("searchInput").value="";
+ document.querySelectorAll(".category").forEach(el=>{
+  const index=Number(el.dataset.index);
+  el.classList.toggle("active",categories[index].name===name);
+ });
+ applyFilters();
+}
+
+// Select individual service
+function selectService(service){
+ categoryFilter.value="";
+ document.getElementById("searchInput").value=service;
+ document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
+ applyFilters();
+}
+
+// Main filtering
+function applyFilters(){
+ const search=document.getElementById("searchInput").value.trim().toLowerCase();
+ const area=areaSelect.value;
+ const category=categoryFilter.value;
+ const sort=document.getElementById("sortFilter").value;
+
+ let filtered=providers.filter(p=>{
+  const searchMatch=!search ||
+   p.service.toLowerCase().includes(search) ||
+   p.category.toLowerCase().includes(search) ||
+   p.name.toLowerCase().includes(search) ||
+   p.description.toLowerCase().includes(search);
+
+  const areaMatch=!area || p.area===area;
+  const categoryMatch=!category || p.category===category;
+
+  return searchMatch && areaMatch && categoryMatch;
+ });
+
+ if(sort==="name"){
+  filtered.sort((a,b)=>a.name.localeCompare(b.name));
+ }
+
+ renderProviders(filtered);
+}
+
+// Render provider cards
+function renderProviders(list){
+ const grid=document.getElementById("providerGrid");
+
+ document.getElementById("resultCount").textContent=
+ list.length+" service provider profiles found";
+
+ if(!list.length){
+  grid.innerHTML=`
+   <div class="empty">
+    <h3>No matching providers found</h3>
+    <p>Try another service or select a different area.</p>
+   </div>`;
+  return;
+ }
+
+ grid.innerHTML=list.map(p=>`
+  <article class="provider">
+   <div class="provider-top">
+    <div class="avatar">${p.initials}</div>
+    <div>
+     <h3>${p.name}</h3>
+     <div class="provider-id">${p.id}</div>
+     <div class="verified">● Demo Profile</div>
+    </div>
+   </div>
+
+   <div class="service-label">${p.service}</div>
+
+   <div class="provider-info">
+    <b>Category:</b> ${p.category}<br>
+    <b>Area:</b> ${p.area}<br>
+    <b>Experience:</b> ${p.experience}<br>
+    <b>Email:</b> ${p.email}
+   </div>
+
+   <div class="card-actions">
+    <button class="view-btn" onclick="viewProfile('${p.id}')">View Profile</button>
+    <button class="contact-btn" onclick="contactProvider('${p.id}')">Contact</button>
+   </div>
+  </article>
+ `).join("");
+}
+
+// View full profile
+function viewProfile(id){
+ const p=providers.find(x=>x.id===id);
+ if(!p)return;
+
+ document.getElementById("modalContent").innerHTML=`
+  <div class="modal-avatar">${p.initials}</div>
+  <h2>${p.name}</h2>
+  <p><b>Provider ID:</b> ${p.id}</p>
+  <p><b>Service:</b> ${p.service}</p>
+  <p><b>Category:</b> ${p.category}</p>
+  <p><b>Area:</b> ${p.area}, Karachi</p>
+  <p><b>Experience:</b> ${p.experience}</p>
+  <p><b>Email:</b> ${p.email}</p>
+  <p><b>Phone:</b> ${p.phone}</p>
+  <p><b>About:</b> ${p.description}</p>
+  <p style="color:#a66a19;margin-top:10px">
+   This is a fictional demo profile, not a verified service provider.
+  </p>
+  <div class="modal-contact">
+   <a class="email-link" href="mailto:${p.email}">Send Email</a>
+   <a class="whatsapp-link" href="https://wa.me/92${p.phone.substring(1)}" target="_blank">WhatsApp</a>
+  </div>
+ `;
+
+ document.getElementById("profileModal").style.display="flex";
+}
+
+function closeProfile(){
+ document.getElementById("profileModal").style.display="none";
+}
+
+function closeOutside(event){
+ if(event.target.id==="profileModal")closeProfile();
+}
+
+// Contact provider
+function contactProvider(id){
+ const p=providers.find(x=>x.id===id);
+ if(!p)return;
+ const number="92"+p.phone.substring(1);
+ window.open("https://wa.me/"+number,"_blank");
+}
+
+// Reset all filters
+function resetFilters(){
+ document.getElementById("searchInput").value="";
+ areaSelect.value="";
+ categoryFilter.value="";
+ document.getElementById("sortFilter").value="default";
+ document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
+ renderProviders(providers);
+}
+
+// Search on Enter
+document.getElementById("searchInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter")applyFilters();
+});
+
+// Initial display
+renderCategories();
+renderQuickServices();
+renderProviders(providers);
+
+</script>
+</body>
+</html>
